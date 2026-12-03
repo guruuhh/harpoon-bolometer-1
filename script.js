@@ -290,17 +290,7 @@
 
   function updateScan(dt) {
     if (!keys.has(" ") || state.mode !== "playing") return;
-    const player = state.player;
-    const origin = { x: player.x + player.w / 2, y: player.y + 10 };
-    const angle = Math.atan2(pointer.y - origin.y, pointer.x - origin.x);
-    let aimedSource = null;
-    for (const source of state.sources) {
-      if (source.mapped) continue;
-      const sourceAngle = Math.atan2(source.y - origin.y, source.x - origin.x);
-      const angleDiff = Math.abs(Math.atan2(Math.sin(sourceAngle - angle), Math.cos(sourceAngle - angle)));
-      const sourceDistance = Math.hypot(source.x - origin.x, source.y - origin.y);
-      if (angleDiff < .13 && sourceDistance < 380) { aimedSource = source; break; }
-    }
+    const aimedSource = getAimedSource();
     if (aimedSource) {
       aimedSource.progress = Math.min(1, aimedSource.progress + dt / 1.55);
       if (aimedSource.progress >= 1 && !aimedSource.mapped) {
@@ -321,6 +311,20 @@
     } else {
       for (const source of state.sources) if (!source.mapped) source.progress = Math.max(0, source.progress - dt * .28);
     }
+  }
+
+  function getAimedSource() {
+    const player = state.player;
+    const origin = { x: player.x + player.w / 2, y: player.y + 10 };
+    const angle = Math.atan2(pointer.y - origin.y, pointer.x - origin.x);
+    for (const source of state.sources) {
+      if (source.mapped) continue;
+      const sourceAngle = Math.atan2(source.y - origin.y, source.x - origin.x);
+      const angleDiff = Math.abs(Math.atan2(Math.sin(sourceAngle - angle), Math.cos(sourceAngle - angle)));
+      const sourceDistance = Math.hypot(source.x - origin.x, source.y - origin.y);
+      if (angleDiff < .13 && sourceDistance < 380) return source;
+    }
+    return null;
   }
 
   function updateTokens(dt) {
@@ -550,6 +554,14 @@
     ctx.beginPath();
     ctx.moveTo(pointer.x - 12, pointer.y); ctx.lineTo(pointer.x + 12, pointer.y);
     ctx.moveTo(pointer.x, pointer.y - 12); ctx.lineTo(pointer.x, pointer.y + 12); ctx.stroke();
+    const aimedSource = getAimedSource();
+    if (aimedSource) {
+      ctx.strokeStyle = scanning ? "#ffd099" : "#f1b273";
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(aimedSource.x, aimedSource.y, 18, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = "#f1b273"; ctx.font = "8px 'DM Mono', monospace";
+      ctx.fillText(scanning ? "MAPPING" : "TARGET LOCK", aimedSource.x + 20, aimedSource.y - 12);
+    }
     if (scanning) {
       ctx.fillStyle = "#f1b273"; ctx.font = "9px 'DM Mono', monospace";
       ctx.fillText("THERMAL SWEEP", pointer.x + 13, pointer.y - 10);
