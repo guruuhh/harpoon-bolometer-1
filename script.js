@@ -600,6 +600,9 @@
     ctx.strokeStyle = "rgba(141, 174, 165, .27)"; ctx.strokeRect(810, 48, 107, 7);
     ctx.fillStyle = tension > 1.2 ? "#e68d65" : "#83cbbb";
     ctx.fillRect(811, 49, 105 * Math.min(1, tension / 4), 5);
+    ctx.fillStyle = "#78908c"; ctx.font = "8px 'DM Mono', monospace"; ctx.fillText("TIME", 929, 37);
+    ctx.fillStyle = "#e3e7d8"; ctx.font = "10px 'DM Mono', monospace";
+    ctx.fillText(formatTime(state.time), 929, 57);
     if (state.messageTime > 0 && state.message) {
       ctx.fillStyle = "rgba(8, 13, 15, .78)"; ctx.fillRect(W / 2 - 145, 96, 290, 28);
       ctx.strokeStyle = "rgba(239, 177, 115, .45)"; ctx.strokeRect(W / 2 - 145, 96, 290, 28);
@@ -631,6 +634,13 @@
       ctx.fillText("PRESS 1 OR 2 TO SELECT A DOCK", W / 2, H / 2 + 78);
     }
     ctx.textAlign = "left";
+  }
+
+  function formatTime(seconds) {
+    const elapsed = Math.floor(seconds);
+    const minutes = String(Math.floor(elapsed / 60)).padStart(2, "0");
+    const remainder = String(elapsed % 60).padStart(2, "0");
+    return `${minutes}:${remainder}`;
   }
 
   function frame(now) {
