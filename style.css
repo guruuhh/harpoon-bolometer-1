@@ -43,6 +43,14 @@ h1 span { color: var(--teal); }
   background: #10191d; box-shadow: 0 24px 80px rgba(0, 0, 0, .45), 0 0 42px rgba(74, 145, 136, .08);
 }
 canvas { width: 100%; height: auto; display: block; cursor: crosshair; }
+.touch-controls { display: none; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; touch-action: none; }
+.touch-movement { display: flex; gap: 8px; }
+.touch-controls button {
+  min-width: 52px; min-height: 48px; border: 1px solid rgba(128, 213, 199, .45);
+  border-radius: 4px; color: var(--ink); background: rgba(128, 213, 199, .08);
+  font: 18px "DM Mono", monospace; touch-action: none;
+}
+.touch-controls button:active { background: rgba(128, 213, 199, .24); }
 .scanlines {
   pointer-events: none; position: absolute; inset: 0; opacity: .14;
   background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(0, 0, 0, .2) 4px);
@@ -58,6 +66,10 @@ kbd {
 }
 .controls span, .footer-note { color: var(--muted); font: 9px "DM Mono", monospace; letter-spacing: .06em; }
 .footer-note { margin: 11px 2px 0; text-align: center; }
+
+@media (hover: none), (pointer: coarse) {
+  .touch-controls { display: flex; }
+}
 
 @media (max-width: 620px) {
   body { padding: 14px 10px; }

@@ -141,6 +141,18 @@
     if (event.button === 2) toggleCable();
     if (event.button === 0 && state.mode !== "playing") startLevel(pointer.x < W / 2 ? 1 : 2);
   });
+  document.querySelectorAll("[data-hold-key]").forEach(button => {
+    const key = button.dataset.holdKey;
+    const release = () => keys.delete(key);
+    button.addEventListener("pointerdown", event => {
+      event.preventDefault();
+      keys.add(key);
+      button.setPointerCapture(event.pointerId);
+    });
+    button.addEventListener("pointerup", release);
+    button.addEventListener("pointercancel", release);
+    button.addEventListener("lostpointercapture", release);
+  });
   canvas.addEventListener("touchstart", event => {
     setPointer(event.changedTouches[0]);
     if (state.mode !== "playing") startLevel(pointer.x < W / 2 ? 1 : 2);
