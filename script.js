@@ -110,7 +110,10 @@
     keys.add(key);
     if (key === "escape" && !event.repeat) {
       if (state.mode === "playing") state.mode = "paused";
-      else if (state.mode === "paused") state.mode = "playing";
+      else if (state.mode === "paused") {
+        state.mode = "playing";
+        previous = performance.now();
+      }
       return;
     }
     if (key === "r") startLevel(state.levelNumber);
