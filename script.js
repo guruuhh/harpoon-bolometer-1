@@ -625,6 +625,9 @@
     ctx.fillText(won ? state.message : "SIGNAL LOST", W / 2, H / 2 - 25);
     ctx.fillStyle = "#9ba9a4"; ctx.font = "11px 'DM Mono', monospace";
     ctx.fillText(won ? `${state.mapped} / ${state.sources.length} SIGNATURES MAPPED` : state.message, W / 2, H / 2 + 5);
+    const securedCargo = state.tokens.filter(token => !token.lost).length;
+    ctx.fillStyle = "#82958d"; ctx.font = "9px 'DM Mono', monospace";
+    ctx.fillText(`${securedCargo} / ${state.tokens.length} CARGO SECURED · ${formatTime(state.time)} ELAPSED`, W / 2, H / 2 + 30);
     ctx.fillStyle = "#82958d"; ctx.font = "10px 'DM Mono', monospace";
     if (won && state.levelNumber === 1) {
       ctx.fillText("CLICK LEFT: REPLAY DOCK 01    /    CLICK RIGHT: DOCK 02", W / 2, H / 2 + 50);
