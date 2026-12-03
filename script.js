@@ -9,6 +9,7 @@
   const keys = new Set();
   const pointer = { x: W * 0.68, y: H * 0.5 };
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const MAX_PARTICLES = 96;
 
   const levels = {
     1: {
@@ -216,7 +217,7 @@
         state.messageTime = 1.5;
         if (!reduceMotion) {
           for (let i = 0; i < 16; i++) {
-            state.particles.push({
+            addParticle({
               x: state.windDirection > 0 ? -8 : W + 8,
               y: 135 + Math.random() * 380,
               vx: state.windDirection * (100 + Math.random() * 130),
@@ -227,6 +228,11 @@
         }
       }
     }
+  }
+
+  function addParticle(particle) {
+    if (state.particles.length >= MAX_PARTICLES) return;
+    state.particles.push(particle);
   }
 
   function updatePlayer(dt) {
@@ -305,7 +311,7 @@
         if (!reduceMotion) {
           for (let i = 0; i < 12; i++) {
             const angle = Math.random() * Math.PI * 2;
-            state.particles.push({
+            addParticle({
               x: aimedSource.x, y: aimedSource.y, vx: Math.cos(angle) * 55,
               vy: Math.sin(angle) * 55, life: .7, maxLife: .7
             });
