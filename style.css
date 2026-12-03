@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  color-scheme: dark;
+  --ink: #e6e9dc;
+  --muted: #829098;
+  --teal: #80d5c7;
+  font-family: "Space Grotesk", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: 28px 18px;
+  color: var(--ink);
+  background: radial-gradient(ellipse at 50% 0%, rgba(35, 67, 69, .36), transparent 54%), #080d12;
+}
+
+.game-shell { width: min(100%, 1050px); }
+.masthead { display: flex; align-items: center; gap: 16px; padding: 0 2px 17px; }
+.brand-mark {
+  width: 52px; height: 52px; display: grid; place-content: center;
+  border: 1px solid rgba(128, 213, 199, .55); color: var(--teal);
+  font: 500 10px "DM Mono", monospace; letter-spacing: .04em; transform: rotate(-4deg);
+}
+.brand-mark span { display: block; font-size: 15px; }
+.eyebrow, h1 { margin: 0; }
+.eyebrow { color: #8b9b9d; font: 10px "DM Mono", monospace; letter-spacing: .12em; }
+h1 { margin-top: 3px; font-size: clamp(22px, 4vw, 31px); font-weight: 500; letter-spacing: -.055em; }
+h1 span { color: var(--teal); }
+.signal {
+  margin-left: auto; display: flex; align-items: center; gap: 8px;
+  color: #a7b3b0; font: 10px "DM Mono", monospace; letter-spacing: .1em;
+}
+.signal i { width: 7px; height: 7px; border-radius: 50%; background: #81d1a2; box-shadow: 0 0 12px #81d1a2; }
+.game-frame {
+  position: relative; overflow: hidden; border: 1px solid rgba(150, 191, 182, .3);
+  background: #10191d; box-shadow: 0 24px 80px rgba(0, 0, 0, .45), 0 0 42px rgba(74, 145, 136, .08);
+}
+canvas { width: 100%; height: auto; display: block; cursor: crosshair; }
+.scanlines {
+  pointer-events: none; position: absolute; inset: 0; opacity: .14;
+  background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(0, 0, 0, .2) 4px);
+}
+.controls {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 11px 20px;
+  padding: 16px 2px 12px; border-bottom: 1px solid rgba(159, 188, 185, .19);
+}
+.controls div { display: flex; align-items: center; gap: 8px; }
+kbd {
+  border: 1px solid rgba(159, 188, 185, .26); border-radius: 3px; padding: 4px 6px;
+  color: var(--ink); background: rgba(255,255,255,.025); font: 9px "DM Mono", monospace; white-space: nowrap;
+}
+.controls span, .footer-note { color: var(--muted); font: 9px "DM Mono", monospace; letter-spacing: .06em; }
+.footer-note { margin: 11px 2px 0; text-align: center; }
+
+@media (max-width: 620px) {
+  body { padding: 14px 10px; }
+  .masthead { gap: 11px; }
+  .brand-mark { width: 43px; height: 43px; }
+  .eyebrow, .signal { font-size: 8px; }
+  .controls { justify-content: flex-start; }
+}
