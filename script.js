@@ -119,6 +119,7 @@
 
   window.addEventListener("keydown", event => handleKey(event, true));
   window.addEventListener("keyup", event => handleKey(event, false));
+  window.addEventListener("blur", () => keys.clear());
   canvas.addEventListener("mousemove", setPointer);
   canvas.addEventListener("contextmenu", event => event.preventDefault());
   canvas.addEventListener("mousedown", event => {
