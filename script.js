@@ -154,6 +154,7 @@
     button.addEventListener("pointercancel", release);
     button.addEventListener("lostpointercapture", release);
   });
+  document.getElementById("touch-harpoon").addEventListener("click", toggleCable);
   canvas.addEventListener("touchstart", event => {
     setPointer(event.changedTouches[0]);
     if (state.mode !== "playing") startLevel(pointer.x < W / 2 ? 1 : 2);
