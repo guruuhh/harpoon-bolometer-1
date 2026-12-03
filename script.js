@@ -108,6 +108,11 @@
     if ([" ", "arrowup", "arrowdown", "arrowleft", "arrowright"].includes(key)) event.preventDefault();
     if (!down) { keys.delete(key); return; }
     keys.add(key);
+    if (key === "escape" && !event.repeat) {
+      if (state.mode === "playing") state.mode = "paused";
+      else if (state.mode === "paused") state.mode = "playing";
+      return;
+    }
     if (key === "r") startLevel(state.levelNumber);
     if (key === "1") startLevel(1);
     if (key === "2") startLevel(2);
@@ -300,7 +305,21 @@
   function draw() {
     drawSky(); drawClouds(); drawDock(); drawChambers(); drawAnchors();
     drawTokens(); drawPlayer(); drawSensor(); drawParticles(); drawHud();
-    if (state.mode !== "playing") drawEndCard();
+    if (state.mode === "paused") drawPauseOverlay();
+    else if (state.mode !== "playing") drawEndCard();
+  }
+
+  function drawPauseOverlay() {
+    ctx.fillStyle = "rgba(4, 8, 10, .72)";
+    ctx.fillRect(0, 0, W, H);
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#9ce0c9";
+    ctx.font = "10px 'DM Mono', monospace";
+    ctx.fillText("SURVEY PAUSED", W / 2, H / 2 - 12);
+    ctx.fillStyle = "#e5e9dd";
+    ctx.font = "14px 'Space Grotesk', sans-serif";
+    ctx.fillText("PRESS ESCAPE TO RESUME", W / 2, H / 2 + 17);
+    ctx.textAlign = "left";
   }
 
   function drawSky() {
