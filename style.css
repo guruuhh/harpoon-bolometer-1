@@ -44,7 +44,7 @@ h1 span { color: var(--teal); }
   touch-action: none;
 }
 canvas { width: 100%; height: auto; display: block; cursor: crosshair; }
-.touch-controls { display: none; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; touch-action: none; }
+.touch-controls { display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 12px 0; touch-action: none; }
 .touch-movement { display: flex; gap: 8px; }
 .touch-controls button {
   min-width: 52px; min-height: 48px; border: 1px solid rgba(128, 213, 199, .45);
@@ -78,4 +78,7 @@ kbd {
   .brand-mark { width: 43px; height: 43px; }
   .eyebrow, .signal { font-size: 8px; }
   .controls { justify-content: flex-start; }
+  .touch-controls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .touch-movement { grid-column: span 2; }
+  .touch-controls button { width: 100%; min-width: 0; min-height: 46px; font-size: clamp(11px, 3vw, 16px); }
 }
