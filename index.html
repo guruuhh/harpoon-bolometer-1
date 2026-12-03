@@ -18,9 +18,12 @@
       <div class="signal" aria-label="Signal status"><i></i> SIGNAL LIVE</div>
     </header>
     <section class="game-frame" aria-label="Game area">
-      <canvas id="game" width="1000" height="620" aria-label="G0739: Harpoon Bolometer game"></canvas>
+      <canvas id="game" width="1000" height="620" tabindex="0" aria-label="G0739: Harpoon Bolometer game" aria-describedby="game-instructions">
+        Canvas is not supported. Use A and D or the arrow keys to walk, W or Up to jump, the mouse or touch to aim, and hold Space to map heat.
+      </canvas>
       <div class="scanlines" aria-hidden="true"></div>
     </section>
+    <p id="game-instructions" class="visually-hidden">Walk with A and D or the left and right arrow keys. Jump with W or the up arrow. Aim with the mouse or touch. Hold Space to map a warm signature. Right-click an anchor to attach the harpoon cable. Press Escape to pause.</p>
     <div class="touch-controls" aria-label="Touch controls">
       <div class="touch-movement">
         <button type="button" data-hold-key="a" aria-label="Move left">←</button>
