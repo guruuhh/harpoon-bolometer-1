@@ -3,6 +3,7 @@
 
   const canvas = document.getElementById("game");
   const ctx = canvas.getContext("2d");
+  const liveStatus = document.getElementById("game-status");
   const W = canvas.width;
   const H = canvas.height;
   const keys = new Set();
@@ -52,6 +53,7 @@
 
   let state;
   let previous = performance.now();
+  let lastAnnouncement = "";
 
   function startLevel(number) {
     const level = levels[number];
@@ -161,7 +163,11 @@
   }, { passive: true });
 
   function update(dt) {
-    if (state.mode !== "playing") { state.transition += dt; return; }
+    if (state.mode !== "playing") {
+      state.transition += dt;
+      announceStatus();
+      return;
+    }
     state.time += dt;
     state.messageTime = Math.max(0, (state.messageTime || 0) - dt);
     state.cable.snapFlash = Math.max(0, state.cable.snapFlash - dt);
@@ -177,6 +183,19 @@
     } else if (state.mapped === state.sources.length) {
       state.mode = "won";
       state.message = "ALL SIGNATURES MAPPED";
+    }
+    announceStatus();
+  }
+
+  function announceStatus() {
+    let message = "";
+    if (state.mode === "paused") message = "Survey paused. Press Escape to resume.";
+    else if (state.mode === "won") message = "Survey complete. All heat signatures mapped.";
+    else if (state.mode === "lost") message = "Survey failed. Cargo integrity lost.";
+    else if (state.messageTime > 0) message = state.message;
+    if (message !== lastAnnouncement) {
+      liveStatus.textContent = message;
+      lastAnnouncement = message;
     }
   }
 
