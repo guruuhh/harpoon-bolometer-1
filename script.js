@@ -8,6 +8,7 @@
   const H = canvas.height;
   const keys = new Set();
   const pointer = { x: W * 0.68, y: H * 0.5 };
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const levels = {
     1: {
@@ -213,14 +214,16 @@
         state.windDirection = Math.random() > 0.5 ? 1 : -1;
         state.message = "WIND FRONT / CARGO EXPOSED";
         state.messageTime = 1.5;
-        for (let i = 0; i < 16; i++) {
-          state.particles.push({
-            x: state.windDirection > 0 ? -8 : W + 8,
-            y: 135 + Math.random() * 380,
-            vx: state.windDirection * (100 + Math.random() * 130),
-            vy: -8 + Math.random() * 16,
-            life: 1.7 + Math.random(), maxLife: 2.7
-          });
+        if (!reduceMotion) {
+          for (let i = 0; i < 16; i++) {
+            state.particles.push({
+              x: state.windDirection > 0 ? -8 : W + 8,
+              y: 135 + Math.random() * 380,
+              vx: state.windDirection * (100 + Math.random() * 130),
+              vy: -8 + Math.random() * 16,
+              life: 1.7 + Math.random(), maxLife: 2.7
+            });
+          }
         }
       }
     }
@@ -299,12 +302,14 @@
         state.mapped++;
         state.message = "THERMAL SIGNATURE MAPPED";
         state.messageTime = 1.5;
-        for (let i = 0; i < 12; i++) {
-          const angle = Math.random() * Math.PI * 2;
-          state.particles.push({
-            x: aimedSource.x, y: aimedSource.y, vx: Math.cos(angle) * 55,
-            vy: Math.sin(angle) * 55, life: .7, maxLife: .7
-          });
+        if (!reduceMotion) {
+          for (let i = 0; i < 12; i++) {
+            const angle = Math.random() * Math.PI * 2;
+            state.particles.push({
+              x: aimedSource.x, y: aimedSource.y, vx: Math.cos(angle) * 55,
+              vy: Math.sin(angle) * 55, life: .7, maxLife: .7
+            });
+          }
         }
       }
     } else {
@@ -385,7 +390,7 @@
   }
 
   function drawClouds() {
-    const t = state.time * .15;
+    const t = reduceMotion ? 0 : state.time * .15;
     for (let i = 0; i < 7; i++) {
       const x = ((i * 184 + 20 + t * (i % 2 ? 1 : -1) + W) % (W + 170)) - 85;
       const y = 115 + (i % 3) * 57;
@@ -457,9 +462,10 @@
         ctx.save(); ctx.shadowBlur = 22; ctx.shadowColor = "#ffa864"; ctx.fillStyle = "#ffca84";
         ctx.beginPath(); ctx.arc(source.x, source.y, 6, 0, Math.PI * 2); ctx.fill(); ctx.restore();
         ctx.strokeStyle = "rgba(255, 190, 120, .6)";
-        ctx.beginPath(); ctx.arc(source.x, source.y, 14 + Math.sin(state.time * 3) * 2, 0, Math.PI * 2); ctx.stroke();
+        const pulse = reduceMotion ? 0 : Math.sin(state.time * 3) * 2;
+        ctx.beginPath(); ctx.arc(source.x, source.y, 14 + pulse, 0, Math.PI * 2); ctx.stroke();
       } else {
-        const flicker = .12 + Math.sin(state.time * 4 + i) * .035 + source.progress * .55;
+        const flicker = .12 + (reduceMotion ? 0 : Math.sin(state.time * 4 + i) * .035) + source.progress * .55;
         ctx.fillStyle = `rgba(255, 144, 77, ${flicker})`;
         ctx.beginPath(); ctx.arc(source.x, source.y, 12 + source.progress * 12, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = `rgba(255, 176, 100, ${.25 + source.progress * .65})`;
