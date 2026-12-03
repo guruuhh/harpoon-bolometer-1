@@ -135,6 +135,7 @@
     }
   });
   canvas.addEventListener("mousemove", setPointer);
+  canvas.addEventListener("pointermove", setPointer);
   canvas.addEventListener("contextmenu", event => event.preventDefault());
   canvas.addEventListener("mousedown", event => {
     setPointer(event);

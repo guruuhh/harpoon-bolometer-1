@@ -41,6 +41,7 @@ h1 span { color: var(--teal); }
 .game-frame {
   position: relative; overflow: hidden; border: 1px solid rgba(150, 191, 182, .3);
   background: #10191d; box-shadow: 0 24px 80px rgba(0, 0, 0, .45), 0 0 42px rgba(74, 145, 136, .08);
+  touch-action: none;
 }
 canvas { width: 100%; height: auto; display: block; cursor: crosshair; }
 .touch-controls { display: none; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; touch-action: none; }
